@@ -135,7 +135,7 @@
       },
       checkLogin() {
         // 获取token
-        let token = sessionStorage.getItem("token");
+        let token = sessionStorage.getItem(TOKEN_STORAGE_KEY);
         if (!token) {
           location.href = "login.html"
         }

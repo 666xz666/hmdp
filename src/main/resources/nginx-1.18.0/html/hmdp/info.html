@@ -188,7 +188,7 @@
         axios.post("/user/logout")
           .then(() => {
             // 清理session
-            sessionStorage.removeItem("token")
+            sessionStorage.removeItem(TOKEN_STORAGE_KEY)
             // 跳转
             location.href = "/"
           })

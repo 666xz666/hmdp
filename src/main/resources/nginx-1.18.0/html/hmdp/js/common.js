@@ -1,13 +1,18 @@
 // let commonURL = "http://192.168.50.115:8081";
-let commonURL = "/api";
+const API_BASE_URL = "/api";
+const TOKEN_STORAGE_KEY = "token";
+const AUTHORIZATION_HEADER = "Authorization";
+const REQUEST_TIMEOUT_MS = 2000;
+const LOGIN_REDIRECT_DELAY_MS = 200;
+const HTTP_STATUS_UNAUTHORIZED = 401;
 // 设置后台服务地址
-axios.defaults.baseURL = commonURL;
-axios.defaults.timeout = 2000;
+axios.defaults.baseURL = API_BASE_URL;
+axios.defaults.timeout = REQUEST_TIMEOUT_MS;
 // request拦截器，将用户token放入头中
-let token = sessionStorage.getItem("token");
 axios.interceptors.request.use(
   config => {
-    if(token) config.headers['authorization'] = token
+    const token = sessionStorage.getItem(TOKEN_STORAGE_KEY);
+    if(token) config.headers[AUTHORIZATION_HEADER] = token
     return config
   },
   error => {
@@ -24,11 +29,11 @@ axios.interceptors.response.use(function (response) {
 }, function (error) {
   // 一般是服务端异常或者网络异常
   console.log(error)
-  if(error.response.status == 401){
+  if(error.response && error.response.status === HTTP_STATUS_UNAUTHORIZED){
     // 未登录，跳转
     setTimeout(() => {
       location.href = "/login.html"
-    }, 200);
+    }, LOGIN_REDIRECT_DELAY_MS);
     return Promise.reject("请先登录");
   }
   return Promise.reject("服务器异常");
@@ -43,7 +48,7 @@ axios.defaults.paramsSerializer = function(params) {
   return p;
 }
 const util = {
-  commonURL,
+  commonURL: API_BASE_URL,
   getUrlParam(name) {
     let reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)", "i");
     let r = window.location.search.substr(1).match(reg);
