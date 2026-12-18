@@ -198,7 +198,7 @@
         return new Date(v.endTime).getTime() < new Date().getTime();
       },
       seckill(v){
-        if(!token){
+        if(!sessionStorage.getItem(TOKEN_STORAGE_KEY)){
           this.$message.error("请先登录")
           // 未登录，跳转
           setTimeout(() => {
