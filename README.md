@@ -29,3 +29,23 @@ NOGROUP No such key 'stream.orders' or consumer group 'g1' in XREADGROUP with GR
 ```text
 XGROUP CREATE stream.orders g1 $ MKSTREAM
 ```
+
+## 3. WSL 开发环境
+
+创建 MySQL 数据库 `hmdp` 并导入 `hmdp.sql`，在应用运行环境中设置 `HMDP_DB_PASSWORD`。默认连接本机 MySQL 和 Redis。
+
+以下命令仅适用于已配置本地管理脚本的环境。`scripts/` 和 `.env` 不随仓库分发。
+
+```bash
+./scripts/dev-services.sh start
+```
+
+常用管理命令：
+
+```bash
+./scripts/dev-services.sh status
+./scripts/dev-services.sh restart
+./scripts/dev-services.sh stop
+```
+
+默认服务地址：MySQL 为 `127.0.0.1:3306`，Redis 为 `127.0.0.1:6379`。MySQL 开发账号为 `hmdp`，只授予 `hmdp` 数据库权限。连接参数可通过 `HMDP_DB_*` 和 `HMDP_REDIS_*` 环境变量覆盖。

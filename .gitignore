@@ -31,3 +31,16 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Local development scripts ###
+/scripts/
+
+### Local environment ###
+.env
+.env.*
+!.env.example
+
+/src/main/resources/nginx-1.18.0/logs/*.log
+/src/main/resources/nginx-1.18.0/logs/*.pid
+/src/main/resources/nginx-1.18.0/temp/*
+!/src/main/resources/nginx-1.18.0/temp/.gitkeep
